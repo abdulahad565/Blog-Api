@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #007bff; color: white; }
+        .btn {
+            padding: 6px 12px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            display: inline-block;
+            margin: 2px;
+        }
+        .btn-success { background: #28a745; }
+        .btn-danger { background: #dc3545; }
+        .btn-info { background: #17a2b8; }
+    </style>
+</head>
+<body>
+    <a href="{% url 'user_logout' %}"  class="btn login-btn"> Logout</a>
+    <a href="{% url 'list_users' %}" class="btn login-btn">Users</a>
+    <h1>Blog List</h1>
+    <a href="{% url 'create_blog' %}" class="btn btn-success">+ Create New Blog</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for blog in blogs %}
+            <tr>
+                <td>{{ blog.id }}</td>
+                <td>{{ blog.title }}</td>
+                <td>{{ blog.author.name }}</td>
+                <td>{{ blog.created_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'list_blog_contents_id' blog.id %}" class="btn btn-info">📄 View Contents</a>
+                    <a href="{% url 'update_blog' blog.pk %}" class="btn">✏️ Edit</a>
+                    <a href="{% url 'delete_blog' blog.pk %}" class="btn btn-danger">🗑️ Delete</a>
+                    <a href="{% url 'render' slug=blog.slug %}" class ="btn"> Render</a>
+
+                    <a href="{% url 'preview' slug=blog.slug %}" class ="btn"> Preview</a>
+                    
+                    <a href="{% url 'send_email'  %}" class ="btn"> Send Email</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

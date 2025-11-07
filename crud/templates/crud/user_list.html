@@ -1,0 +1,28 @@
+{% extends 'crud/base.html' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h2>All Users</h2>
+
+<br><br>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Actions</th>
+  </tr>
+  {% for user in users %}
+  <tr>
+    <td>{{ user.name }}</td>
+    <td>{{ user.username }}</td>
+    <td>{{ user.email }}</td>
+    <td>
+      <a href="{% url 'update_user' user.id %}">✏️ Edit</a> |
+      <a href="{% url 'delete_user' user.id %}">🗑️ Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No users found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

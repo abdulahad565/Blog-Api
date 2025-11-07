@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if editing %}Edit{% else %}Add{% endif %} Content Block</title>
+    {{ form.media }}
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .hidden { display: none !important; }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group.hidden {
+            display: none;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"], input[type="url"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .btn {
+            padding: 12px 24px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .field-selector {
+            background: #e7f3ff;
+            padding: 20px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .field-selector h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        .field-section {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .field-section h4 {
+            margin-top: 0;
+            color: #007bff;
+            display: flex;
+            align-items: center;
+        }
+        .field-section h4::before {
+            content: "✓";
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        small {
+            color: #666;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{% if editing %}✏️ Edit{% else %}➕ Add{% endif %} Content Block</h1>
+        
+        <form method="post" id="contentForm">
+            {% csrf_token %}
+            
+            <!-- Blog and Order Selection -->
+            <div class="form-group">
+                <label for="{{ form.blog.id_for_label }}">📚 Select Blog: *</label>
+                {{ form.blog }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.order.id_for_label }}">🔢 Order (position): *</label>
+                {{ form.order }}
+                <small>Lower numbers appear first (e.g., 1, 2, 3...)</small>
+            </div>
+            
+            <!-- Field Type Selector -->
+            <div class="field-selector">
+                <h3>🎨 Select Fields to Include in This Block:</h3>
+                <p>Choose one or more field types. You can combine multiple fields in a single block!</p>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        {{ form.use_heading }}
+                        <label for="{{ form.use_heading.id_for_label }}">📌 Heading</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        {{ form.use_textarea }}
+                        <label for="{{ form.use_textarea.id_for_label }}">📝 Text Area</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        {{ form.use_editor }}
+                        <label for="{{ form.use_editor.id_for_label }}">✍️ Text Editor</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        {{ form.use_image }}
+                        <label for="{{ form.use_image.id_for_label }}">🖼️ Image</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        {{ form.use_button }}
+                        <label for="{{ form.use_button.id_for_label }}">🔘 Button</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Heading Field -->
+            <div class="field-section hidden" id="heading-section">
+                <h4>Heading</h4>
+                <div class="form-group">
+                    <label for="{{ form.heading_text.id_for_label }}">Heading Text:</label>
+                    {{ form.heading_text }}
+                </div>
+            </div>
+            
+            <!-- Text Area Field -->
+            <div class="field-section hidden" id="textarea-section">
+                <h4>Text Area</h4>
+                <div class="form-group">
+                    <label for="{{ form.textarea_content.id_for_label }}">Plain Text Content:</label>
+                    {{ form.textarea_content }}
+                </div>
+            </div>
+            
+            <!-- Text Editor Field -->
+            <div class="field-section hidden" id="editor-section">
+                <h4>Rich Text Editor</h4>
+                <div class="form-group">
+                    <label for="{{ form.editor_content.id_for_label }}">Formatted Text Content:</label>
+                    {{ form.editor_content }}
+                </div>
+            </div>
+            
+            <!-- Image Field -->
+            <div class="field-section hidden" id="image-section">
+                <h4>Image</h4>
+                <div class="form-group">
+                    <label for="{{ form.image_url.id_for_label }}">Image URL:</label>
+                    {{ form.image_url }}
+                    <small>Enter the full URL of the image</small>
+                </div>
+            </div>
+            
+            <!-- Button Field -->
+            <div class="field-section hidden" id="button-section">
+                <h4>Button</h4>
+                <div class="form-group">
+                    <label for="{{ form.button_text.id_for_label }}">Button Text:</label>
+                    {{ form.button_text }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.button_link.id_for_label }}">Button Link:</label>
+                    {{ form.button_link }}
+                    <small>URL where the button should link to</small>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <button type="submit" class="btn">💾 Save Content Block</button>
+                <a href="javascript:history.back()" class="btn btn-secondary">← Cancel</a>
+            </div>
+        </form>
+    </div>
+    
+   <script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Map checkbox field IDs -> section IDs
+  const mapping = [
+    { checkboxId: '{{ form.use_heading.id_for_label }}', sectionId: 'heading-section' },
+    { checkboxId: '{{ form.use_textarea.id_for_label }}', sectionId: 'textarea-section' },
+    { checkboxId: '{{ form.use_editor.id_for_label }}', sectionId: 'editor-section' },
+    { checkboxId: '{{ form.use_image.id_for_label }}', sectionId: 'image-section' },
+    { checkboxId: '{{ form.use_button.id_for_label }}', sectionId: 'button-section' }
+  ];
+
+  // The function that shows/hides each section safely
+  function toggleFieldSections() {
+    mapping.forEach(({ checkboxId, sectionId }) => {
+      const checkbox = document.getElementById(checkboxId);
+      const section = document.getElementById(sectionId);
+
+      // If the section doesn't exist, skip (nothing to hide/show)
+      if (!section) return;
+
+      // If checkbox exists, use its .checked state.
+      // If checkbox not present, hide the section by default.
+      const shouldShow = checkbox ? !!checkbox.checked : false;
+
+      if (shouldShow) {
+        section.classList.remove('hidden');
+      } else {
+        section.classList.add('hidden');
+      }
+    });
+  }
+
+  // Attach listeners for existing checkboxes
+  mapping.forEach(({ checkboxId }) => {
+    const checkbox = document.getElementById(checkboxId);
+    if (checkbox) {
+      checkbox.addEventListener('change', toggleFieldSections);
+    }
+  });
+
+  // initial pass
+  toggleFieldSections();
+});
+</script>
+
+</body>
+</html>

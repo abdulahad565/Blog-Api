@@ -1,0 +1,11 @@
+{% extends 'crud/base.html' %}
+{% block title %}Delete Blog{% endblock %}
+{% block content %}
+<h2>Are you sure you want to delete "{{ blog.title }}"?</h2>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Yes, delete</button>
+  <a class="btn btn-secondary" href="{% url 'list_blogs' %}">Cancel</a>
+</form>
+{% endblock %}
+{% if request.session.user_id %}
