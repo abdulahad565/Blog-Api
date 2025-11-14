@@ -82,8 +82,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'aahad23p@gmail.com'
-EMAIL_HOST_PASSWORD = 'bloc mphn sjit szxz'
+EMAIL_HOST_USER = 
+EMAIL_HOST_PASSWORD = 
 
 
 
@@ -93,9 +93,9 @@ EMAIL_HOST_PASSWORD = 'bloc mphn sjit szxz'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',  # Or 'mysql', 'sqlite3', 'oracle'
-        'NAME': 'blogapi',
+        'NAME': '',
         'USER': 'postgres',
-        'PASSWORD': 'goodloop',
+        'PASSWORD':'',
         'HOST': 'localhost',  # Or the IP address/hostname of your database server
         'PORT': '5432',  # Or the port your database server is listening on
     }
