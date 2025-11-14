@@ -105,10 +105,12 @@
     </div>
     <div>
         {% if request.session.user_id %}
+        {% if request.session.user_role != 'none'%}
           <a href="{% url 'list_users' %}" class="btn login-btn">Users</a>
           <a href="{% url 'list_blogs' %}" class="btn login-btn">Blogs</a>
         {% else %}
             <p style="text-align: center; margin-top: 20px; color: #555;">Please log in to access user and blog management features.</p>
+            {% endif %}
             {% endif %}
     </div>
     <!-- Your main content goes here -->

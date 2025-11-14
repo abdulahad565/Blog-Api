@@ -15,5 +15,12 @@
             {{ form.errors }}
         </div>
     {% endif %}
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
 </body>
 </html>

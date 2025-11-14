@@ -9,6 +9,15 @@ class LoginForm(forms.Form):
     class Meta:
         model = User
         fields = ['username', 'password']
+        
+class AdminLoginForm(forms.Form):
+    
+    username = forms.CharField(max_length=150, label='Username')
+    password = forms.CharField(widget=forms.PasswordInput, label='Password')
+    
+    class Meta:
+        model = User
+        fields = ['username', 'password']
 
 class BlogForm(forms.ModelForm):
     class Meta:
